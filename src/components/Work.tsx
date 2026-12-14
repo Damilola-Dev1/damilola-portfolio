@@ -12,6 +12,7 @@
 // - `caseStudy` is optional. Set it to a case study slug (for example
 //   "weblaunch", from src/data/caseStudies.ts) and the card gets a "Read case
 //   study" button, and the screenshot opens that page.
+// - `category` is optional. It is a small label above the project name.
 // - `image` is optional. The screenshot sits in the public folder, so the
 //   path is just the file name, for example "/pwesh.jpg". It is shown at its
 //   full width inside a small browser window. With no image, a simple empty
@@ -22,6 +23,7 @@ import { Link } from "react-router-dom";
 
 type Project = {
   name: string;
+  category?: string;
   text: string;
   tools?: string[];
   url?: string;
@@ -40,10 +42,13 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Rophen Visuals",
-    text: "A creative portfolio website for a photography and video production brand.",
+    category: "Photography & Videography Website",
+    text: "A professionally designed digital platform for a creative brand to showcase its work, communicate its services, and connect with prospective clients.",
     tools: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     url: "https://rophen-visuals.vercel.app/",
     image: "/rophen-visuals.jpg",
+    linkLabel: "Visit Website",
+    caseStudy: "rophen-visuals",
   },
   {
     name: "Cedars School Admin",
@@ -129,6 +134,11 @@ export default function Work() {
               <article className="grid h-[27rem] grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-3xl border border-ink/20 shadow-[0_-14px_24px_-18px_rgba(21,19,15,0.45)] md:h-[26rem] md:grid-cols-[2fr_3fr] md:grid-rows-[minmax(0,1fr)]">
                 {/* text side */}
                 <div className="flex min-h-0 flex-col bg-forest p-5 text-paper md:p-10">
+                  {p.category && (
+                    <p className="mb-2 font-mono text-[0.65rem] uppercase tracking-widest text-sand md:text-xs">
+                      {p.category}
+                    </p>
+                  )}
                   <h3 className="font-display text-2xl font-extrabold leading-[1.02] tracking-tight md:text-4xl">
                     {p.name}
                   </h3>
@@ -142,7 +152,9 @@ export default function Work() {
                         Built with {list.format(p.tools)}.
                       </p>
                     )}
-                    <div className="mt-3 flex flex-wrap gap-2 md:mt-4">
+                    <div
+                      className={`mt-3 flex flex-wrap gap-2 md:mt-4 ${p.category ? "max-md:[&>a]:px-3 max-md:[&>a]:text-xs" : ""}`}
+                    >
                       {p.caseStudy && (
                         <Link
                           to={`/work/${p.caseStudy}`}

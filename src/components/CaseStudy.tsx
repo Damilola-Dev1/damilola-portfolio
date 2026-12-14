@@ -192,8 +192,37 @@ function BrowserFrame({ study }: { study: CaseStudyData }) {
 const pillLink =
   "rounded-full px-8 py-4 text-base font-semibold transition-transform hover:-translate-y-0.5";
 
+// A list with a ruled line between items: a title, then its words.
+function Rows({
+  items,
+  rule,
+}: {
+  items: { title: string; text: string }[];
+  rule: string;
+}) {
+  return (
+    <ul className={`border-b ${rule}`}>
+      {items.map((item) => (
+        <li
+          key={item.title}
+          className={`group grid gap-2 border-t py-7 md:grid-cols-[1fr_1.3fr] md:gap-8 md:py-8 ${rule}`}
+        >
+          <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-ink transition-colors group-hover:text-vermilion md:text-3xl">
+            {item.title}
+          </h3>
+          <p className="whitespace-pre-line text-lg leading-relaxed">
+            {item.text}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function CaseStudyPage({ study }: { study: CaseStudyData }) {
   const pageRef = useRef<HTMLElement>(null);
+  const label = (number: string, word: string) =>
+    study.numbered ? number : word;
 
   usePageMeta(
     `${study.name} case study | Damilola Samuel.A`,
@@ -238,7 +267,11 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
         </a>
       ),
     },
-    { label: "Category", value: study.category, span: "col-span-2" },
+    {
+      label: study.headings?.categoryLabel ?? "Category",
+      value: study.category,
+      span: "col-span-2",
+    },
     { label: "My role", value: study.role, span: "col-span-2" },
   ];
 
@@ -301,18 +334,20 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       </section>
 
       {/* THE PROJECT */}
-      <section
-        aria-label={`${study.name} preview`}
-        className="bg-forest px-6 py-14 md:px-10 md:py-24"
-      >
-        <BrowserFrame study={study} />
-      </section>
+      {!study.textOnly && (
+        <section
+          aria-label={`${study.name} preview`}
+          className="bg-forest px-6 py-14 md:px-10 md:py-24"
+        >
+          <BrowserFrame study={study} />
+        </section>
+      )}
 
       {/* OVERVIEW */}
       <Chapter
         id="overview"
-        tone="paper"
-        label="Overview"
+        tone={study.textOnly ? "sand" : "paper"}
+        label={label("01", "Overview")}
         heading={study.overview.heading}
       >
         {(t) => (
@@ -328,22 +363,28 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       <Chapter
         id="challenge"
         tone="ink"
-        label="The challenge"
+        label={label("02", "The challenge")}
         heading={study.challenge.heading}
       >
         {(t) => (
           <>
             <Prose paragraphs={study.challenge.paragraphs} strong={t.strong} />
             <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
-              What it had to do
+              {study.headings?.considerations ?? "What it had to do"}
             </h3>
             <ul className={`mt-5 border-b ${t.rule}`}>
               {study.challenge.considerations.map((c) => (
                 <li
-                  key={c}
+                  key={typeof c === "string" ? c : c.title}
                   className={`border-t py-5 text-lg text-paper md:text-xl ${t.rule}`}
                 >
-                  {c}
+                  {typeof c === "string" ? (
+                    c
+                  ) : (
+                    <>
+                      <strong>{c.title}:</strong> {c.text}
+                    </>
+                  )}
                 </li>
               ))}
             </ul>
@@ -355,149 +396,171 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       <Chapter
         id="approach"
         tone="sand"
-        label="My approach"
+        label={label("03", "My approach")}
         heading={study.approach.heading}
       >
         {(t) => (
           <>
             <Prose paragraphs={study.approach.paragraphs} strong={t.strong} />
-            <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight text-ink md:text-2xl">
-              The path a visitor takes
-            </h3>
-            <ol className="mt-8 border-l-2 border-ink/30">
-              {study.approach.path.map((step, i) => (
-                <li
-                  key={step.title}
-                  className="relative pb-10 pl-8 last:pb-0 md:pl-10"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-sand bg-vermilion"
-                  />
-                  <p className="font-mono text-xs text-forest">Step {i + 1}</p>
-                  <h4 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
-                    {step.title}
-                  </h4>
-                  <p className="mt-2 max-w-md text-lg leading-relaxed">
-                    {step.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            {study.approach.path && study.approach.path.length > 0 && (
+              <>
+                <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight text-ink md:text-2xl">
+                  {study.headings?.path ?? "How people use it"}
+                </h3>
+                <ol className="mt-8 border-l-2 border-ink/30">
+                  {study.approach.path.map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="relative pb-10 pl-8 last:pb-0 md:pl-10"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-sand bg-vermilion"
+                      />
+                      <p className="font-mono text-xs text-forest">
+                        Step {i + 1}
+                      </p>
+                      <h4 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
+                        {step.title}
+                      </h4>
+                      <p className="mt-2 max-w-md text-lg leading-relaxed">
+                        {step.text}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
           </>
         )}
       </Chapter>
 
       {/* FEATURES */}
-      <Chapter
-        id="features"
-        tone="paper"
-        label="Features"
-        heading="What the page does for a visitor."
-      >
-        {(t) => (
-          <ul className={`border-b ${t.rule}`}>
-            {study.features.map((f) => (
-              <li
-                key={f.title}
-                className={`group grid gap-2 border-t py-7 md:grid-cols-[1fr_1.3fr] md:gap-8 md:py-8 ${t.rule}`}
-              >
-                <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-ink transition-colors group-hover:text-vermilion md:text-3xl">
-                  {f.title}
-                </h3>
-                <p className="text-lg leading-relaxed">{f.text}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Chapter>
+      {study.features && study.features.length > 0 && (
+        <Chapter
+          id="features"
+          tone="paper"
+          label={label("04", "Features")}
+          heading={study.headings?.features ?? "What it does."}
+        >
+          {(t) => <Rows items={study.features ?? []} rule={t.rule} />}
+        </Chapter>
+      )}
 
       {/* TECHNICAL */}
       <Chapter
         id="technical"
         tone="forest"
-        label="Technical"
-        heading="How it’s built."
+        label={label("05", "Technical")}
+        heading={study.headings?.technical ?? "How it’s built."}
       >
         {(t) => (
           <>
-            <p className="max-w-2xl text-lg leading-relaxed">
-              A modern frontend stack, chosen for maintainability,
-              responsiveness and performance.
-            </p>
+            {study.headings?.techIntro && (
+              <p className="mb-12 max-w-2xl text-lg leading-relaxed">
+                {study.headings.techIntro}
+              </p>
+            )}
 
-            <h3 className="mt-12 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
-              Core technologies
-            </h3>
-            <ul className="mt-5 flex flex-wrap gap-3">
-              {study.tech.core.map((c) => (
-                <li
-                  key={c}
-                  className="rounded-full border border-paper/40 px-5 py-2.5 text-base font-semibold text-paper"
+            {study.tech.core && (
+              <>
+                <h3 className="font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
+                  Core technologies
+                </h3>
+                <ul className="mt-5 flex flex-wrap gap-3">
+                  {study.tech.core.map((c) => (
+                    <li
+                      key={c}
+                      className="rounded-full border border-paper/40 px-5 py-2.5 text-base font-semibold text-paper"
+                    >
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {study.tech.integrations && study.tech.integrations.length > 0 && (
+              <>
+                <h3
+                  className={`font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl ${study.tech.core ? "mt-12" : ""}`}
                 >
-                  {c}
-                </li>
-              ))}
-            </ul>
+                  {study.headings?.stack ?? "Third-party integrations"}
+                </h3>
+                <dl className={`mt-5 border-b ${t.rule}`}>
+                  {study.tech.integrations.map((it) => (
+                    <div
+                      key={it.name}
+                      className={`grid gap-1 border-t py-4 sm:grid-cols-[12rem_1fr] sm:gap-6 ${t.rule}`}
+                    >
+                      <dt className="text-lg font-semibold text-paper">
+                        {it.name}
+                      </dt>
+                      <dd className="text-lg">{it.purpose}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
 
-            <h3 className="mt-12 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
-              Third-party integrations
-            </h3>
-            <dl className={`mt-5 border-b ${t.rule}`}>
-              {study.tech.integrations.map((it) => (
-                <div
-                  key={it.name}
-                  className={`grid gap-1 border-t py-4 sm:grid-cols-[12rem_1fr] sm:gap-6 ${t.rule}`}
-                >
-                  <dt className="text-lg font-semibold text-paper">
-                    {it.name}
-                  </dt>
-                  <dd className="text-lg">{it.purpose}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="mt-12 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
-              Deployment
-            </h3>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed">
-              {study.tech.deployment}
-            </p>
+            {study.tech.deployment && (
+              <>
+                <h3 className="mt-12 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
+                  Deployment
+                </h3>
+                <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+                  {study.tech.deployment}
+                </p>
+              </>
+            )}
+            {study.tech.summary && (
+              <p className="mt-12 max-w-2xl text-lg leading-relaxed">
+                {study.tech.summary}
+              </p>
+            )}
           </>
         )}
       </Chapter>
 
       {/* DECISIONS */}
-      <Chapter
-        id="decisions"
-        tone="paper"
-        label="Decisions"
-        heading="Four choices that shaped the page."
-      >
-        {() => (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {study.decisions.map((d) => (
-              <li
-                key={d.title}
-                className="rounded-2xl border border-ink/80 p-6 md:p-7"
-              >
-                <h3 className="font-display text-xl font-extrabold leading-tight tracking-tight text-ink md:text-2xl">
-                  {d.title}
-                </h3>
-                <p className="mt-3 text-base leading-relaxed md:text-lg">
-                  {d.text}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Chapter>
+      {study.decisions && study.decisions.length > 0 && (
+        <Chapter
+          id="decisions"
+          tone="paper"
+          label={label("06", "Decisions")}
+          heading={
+            study.headings?.decisions ?? "Choices that shaped the project."
+          }
+        >
+          {(t) =>
+            study.textOnly ? (
+              <Rows items={study.decisions ?? []} rule={t.rule} />
+            ) : (
+              <ul className="grid gap-4 sm:grid-cols-2">
+                {study.decisions?.map((d) => (
+                  <li
+                    key={d.title}
+                    className="rounded-2xl border border-ink/80 p-6 md:p-7"
+                  >
+                    <h3 className="font-display text-xl font-extrabold leading-tight tracking-tight text-ink md:text-2xl">
+                      {d.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed md:text-lg">
+                      {d.text}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </Chapter>
+      )}
 
       {/* RESULTS */}
       <Chapter
         id="outcome"
         tone="ink"
-        label="Outcome"
+        label={label("07", "Outcome")}
         heading={study.results.heading}
       >
         {(t) => (
@@ -507,40 +570,74 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
               paragraphs={study.results.paragraphs}
               strong={t.strong}
             />
-            <ul className={`mt-12 border-b ${t.rule}`}>
-              {study.results.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className={`border-t py-5 text-lg text-paper md:text-xl ${t.rule}`}
-                >
-                  {o}
-                </li>
-              ))}
-            </ul>
+            {study.metrics && study.metrics.length > 0 && (
+              <dl className="mt-12 grid gap-6 sm:grid-cols-3">
+                {study.metrics.map((m) => (
+                  <div key={m.label} className={`border-t pt-4 ${t.rule}`}>
+                    <dt className={`font-mono text-xs ${t.label}`}>
+                      {m.label}
+                    </dt>
+                    <dd className="mt-2 font-display text-4xl font-extrabold tracking-tight text-paper md:text-5xl">
+                      {m.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {study.results.outcomes.length > 0 && (
+              <ul className={`mt-12 border-b ${t.rule}`}>
+                {study.results.outcomes.map((o) => (
+                  <li
+                    key={o}
+                    className={`border-t py-5 text-lg text-paper md:text-xl ${t.rule}`}
+                  >
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {study.testimonial && (
+              <figure
+                className={`mt-12 rounded-3xl border p-6 md:p-10 ${t.rule}`}
+              >
+                <blockquote className="font-display text-xl font-semibold leading-snug text-paper md:text-2xl">
+                  <p>“{study.testimonial.quote}”</p>
+                </blockquote>
+                <figcaption className={`mt-5 font-mono text-xs ${t.label}`}>
+                  {study.testimonial.name}, {study.testimonial.role}
+                </figcaption>
+              </figure>
+            )}
           </>
         )}
       </Chapter>
 
       {/* TAKEAWAYS */}
-      <Chapter
-        id="takeaways"
-        tone="paper"
-        label="Key takeaways"
-        heading={study.takeaways.heading}
-      >
-        {(t) => (
-          <Prose paragraphs={study.takeaways.paragraphs} strong={t.strong} />
-        )}
-      </Chapter>
+      {study.takeaways && study.takeaways.paragraphs.length > 0 && (
+        <Chapter
+          id="takeaways"
+          tone="paper"
+          label={label("08", "Key takeaways")}
+          heading={study.takeaways.heading}
+        >
+          {(t) => (
+            <Prose
+              paragraphs={study.takeaways?.paragraphs ?? []}
+              strong={t.strong}
+            />
+          )}
+        </Chapter>
+      )}
 
       {/* CLOSING */}
       <section className="bg-forest px-6 py-24 text-paper md:px-10 md:py-32">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">
-            See {study.name} for yourself.
+            {study.headings?.closingTitle ?? `See ${study.name} for yourself.`}
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/85">
-            The page is live. Take a look, then see what else I’ve built.
+            {study.headings?.closing ??
+              "Take a look, then see what else I’ve built."}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <a
