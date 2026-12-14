@@ -194,167 +194,123 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: "rophen-visuals",
     name: "Rophen Visuals",
     tagline:
-      "Giving a creative brand a digital presence that reflects the quality of its work.",
+      "A professionally designed website developed to establish a stronger online presence for a photography and videography brand, showcase its creative work and make it easier for prospective clients to explore its services.",
     seoDescription:
-      "The project involved designing and developing a dedicated website that would give the brand a professional digital presence, showcase its creative work, communicate its services, and provide a direct pathway for potential clients to make enquiries.",
-    type: "Client Project",
-    category: "Photography & Videography",
-    year: "2026",
-    role: "UI Direction & Frontend Development",
-    status: "Completed and live",
+      "A case study of Rophen Visuals, a completed client project: an editorial photography and videography website built with React, TypeScript, Tailwind CSS and Framer Motion to present creative work, services and client enquiries.",
+    type: "Client project",
+    category: "Photography & Videography Website",
+    role: "Designer & Developer",
+    status: "Completed",
     liveUrl: "https://rophen-visuals.vercel.app/",
     textOnly: true,
     numbered: true,
     headings: {
-      categoryLabel: "Industry",
-      features: "Key Features & Functionality",
       technical: "Technical Implementation",
-      decisions: "Design & Development Decisions",
-      considerations: "The main problems I set out to address were:",
-      stack: "Technology Stack",
+      stack: "Technology and Purpose",
       techIntro:
-        "I developed the frontend using React and TypeScript, with Tailwind CSS handling the styling and Framer Motion supporting the animation and interaction experience.",
-      closingTitle: "Explore the Project",
-      closing: "Rophen Visuals — Live Website",
-    },
-    overview: {
-      heading: "Project Overview",
-      paragraphs: [
-        "Rophen Visuals is a photography and videography brand that provides creative visual services to individuals and businesses.",
-        "The project involved designing and developing a dedicated website that would give the brand a professional digital presence, showcase its creative work, communicate its services, and provide a direct pathway for potential clients to make enquiries.",
-        "The goal was to create more than a conventional portfolio website. I wanted to build a digital experience that reflected the brand’s creative identity while making it easier for prospective clients to discover the business, explore its offerings, and take the next step towards working with the brand.",
-        "The result was a dedicated online platform that brings together brand presentation, creative portfolio showcasing, service information, and client enquiries.",
-      ],
+        "The website was developed using React and TypeScript, styled with Tailwind CSS and enhanced with Framer Motion.",
+      features: "Core Functionality",
+      decisions: "Design & Engineering Decisions",
     },
     challenge: {
       heading: "The Problem",
       paragraphs: [
-        "Rophen Visuals needed more than an online gallery. The brand needed a dedicated digital platform that could professionally showcase its photography and videography work, communicate its creative services, and make it easier for potential clients to discover the business and initiate bookings.",
-        "Relying primarily on social media for visibility and showcasing creative work can make it difficult to provide a cohesive brand experience and organise business information in one dedicated location.",
-        "There was an opportunity to create a more structured digital experience that would allow the brand to present its work and services in a way that reflected its creative identity.",
-      ],
-      considerations: [
-        {
-          title: "Brand presentation",
-          text: "Establishing a professional digital identity that communicates the brand’s creative direction.",
-        },
-        {
-          title: "Portfolio visibility",
-          text: "Providing a dedicated space where visitors can explore the brand’s photography and videography work.",
-        },
-        {
-          title: "Service communication",
-          text: "Making the brand’s creative offerings easier for potential clients to understand.",
-        },
-        {
-          title: "Client enquiries",
-          text: "Creating a straightforward path for interested individuals and businesses to connect with the brand.",
-        },
-        {
-          title: "User experience",
-          text: "Ensuring the website remains accessible, responsive, and easy to navigate across devices.",
-        },
+        "For a photography and videography business, the presentation of creative work plays an important role in how potential clients perceive the brand.",
+        "While social media provides a platform for sharing individual projects, it doesn't always offer the structure needed to present a complete portfolio, communicate services clearly and provide a consistent brand experience.",
+        "Rophen Visuals needed a dedicated digital platform that could bring its creative work, services and brand identity together while giving individuals and businesses a more direct way to explore the brand and make enquiries.",
       ],
     },
     approach: {
-      heading: "My Approach",
+      heading: "The Solution",
       paragraphs: [
-        "I approached the project by first considering the nature of the business and the experience the website needed to communicate.",
-        "For a photography and videography brand, visual presentation is central to how potential clients perceive the quality and professionalism of the business.",
-        "I therefore prioritised an editorial design direction that would allow the brand’s creative identity to come through without making the interface feel unnecessarily complicated.",
-        "The visual language was built around a charcoal, ivory, bronze, and stone colour palette. This combination provided a sophisticated and understated foundation for the website.",
-        "I paid attention to typography, spacing, content hierarchy, and motion to create a consistent experience throughout the website.",
-        "Beyond the visual direction, I also considered the practical needs of the business: visitors needed to discover the services, explore the creative work, and have a clear way to make enquiries.",
+        "I designed and developed a dedicated website that positions Rophen Visuals as a professional creative brand.",
+        "The website takes an editorial visual approach, placing creative content at the centre of the experience. Typography, spacing, colour and animation work together to establish a distinctive presentation while keeping the experience easy to navigate.",
+        "The platform connects three important aspects of the business: showcasing creative work, communicating available services and providing a clear pathway for prospective clients to initiate contact.",
       ],
     },
     features: [
       {
-        title: "Creative Portfolio Presentation",
-        text: "The website provides a dedicated space for showcasing the brand’s photography and videography work.\n\nThe presentation was designed to make the creative content an important part of the visitor experience while maintaining a consistent visual identity.",
+        title: "Creative Portfolio",
+        text: "Provides a dedicated space for presenting photography and videography projects, allowing visitors to explore the brand's creative output in an organised environment.",
       },
       {
         title: "Service Presentation",
-        text: "The website communicates the creative services offered by Rophen Visuals, helping potential clients understand the brand’s areas of focus.",
+        text: "Communicates the services offered by the business, helping prospective clients understand its creative offerings.",
       },
       {
-        title: "Distinctive Brand Experience",
-        text: "A carefully considered combination of colours, typography, layout, and visual hierarchy gives the website a cohesive identity that reflects the creative nature of the business.",
+        title: "Brand Identity",
+        text: "Establishes a consistent visual language through typography, colour, spacing and layout.",
       },
       {
-        title: "Responsive User Experience",
-        text: "The interface adapts to different screen sizes, allowing visitors to explore the website across desktop, tablet, and mobile devices.",
+        title: "Client Enquiries",
+        text: "Provides a contact pathway for individuals and businesses interested in discussing projects or booking creative services.",
       },
       {
-        title: "Motion & Interactive Experiences",
-        text: "Framer Motion was used to introduce animations and transitions throughout the interface.\n\nThese interactions add visual interest and help create a more engaging browsing experience without taking attention away from the content.",
+        title: "Responsive Experience",
+        text: "Adapts the website across desktop and mobile devices, keeping the portfolio and services accessible on different screen sizes.",
       },
       {
-        title: "Client Enquiry Experience",
-        text: "The website provides a pathway for prospective clients to connect with the brand, express interest in its services, and discuss potential bookings.",
+        title: "Motion and Interaction",
+        text: "Uses animation and transitions to add movement, improve interaction feedback and create a more engaging browsing experience.",
       },
     ],
     tech: {
       integrations: [
         {
           name: "React",
-          purpose: "Building the user interface through reusable components.",
+          purpose: "Component-based interface development",
         },
         {
           name: "TypeScript",
-          purpose:
-            "Improving code structure, type safety, and maintainability.",
+          purpose: "Type safety and maintainable code",
         },
         {
           name: "Tailwind CSS",
-          purpose:
-            "Implementing the visual design system and responsive layouts.",
+          purpose: "Styling, layout and responsive behaviour",
         },
         {
           name: "Framer Motion",
-          purpose:
-            "Creating animations, transitions, and interactive visual experiences.",
+          purpose: "Interface animation and transitions",
         },
       ],
-      summary:
-        "The implementation focused on building a responsive interface, maintaining consistency across components, and ensuring that the visual experience remained cohesive throughout the website.",
     },
     decisions: [
       {
-        title: "An Editorial Visual Direction",
-        text: "Rather than relying on a conventional portfolio template, I chose an editorial approach that better suited the identity of a photography and videography business.\n\nThe charcoal, ivory, bronze, and stone palette helped establish a distinct visual atmosphere while keeping the interface restrained and professional.",
+        title: "Editorial visual direction",
+        text: "I approached the website with an editorial design direction rather than relying on a conventional photography portfolio template.\n\nThe combination of charcoal, ivory, bronze and stone tones creates a restrained visual identity suited to the brand. Typography, spacing and layout were considered together to establish hierarchy and give the creative content room to stand out.",
       },
       {
-        title: "Putting Creative Work at the Centre",
-        text: "The website needed to communicate the quality and nature of the brand’s work.\n\nI therefore considered how the layout, visual hierarchy, and content presentation could support the creative portfolio rather than compete with it.",
+        title: "Making creative work the focus",
+        text: "The portfolio experience was designed to give photography and videography the attention they deserve. Rather than overwhelming visitors with competing interface elements, the visual presentation supports the work and makes exploration feel more natural.",
       },
       {
-        title: "Motion with Purpose",
-        text: "I incorporated Framer Motion to give the interface a more engaging feel through movement and transitions.\n\nThe intention was to complement the visual experience and make interactions feel considered rather than introduce animation simply for decoration.",
+        title: "Purposeful motion and transitions",
+        text: "I incorporated Framer Motion to introduce movement into the interface. Animations help create visual continuity between sections, add feedback to interactions and make the browsing experience feel more considered. Motion complements the presentation rather than competing with the creative work.",
       },
       {
-        title: "Responsive Development",
-        text: "I considered different screen sizes throughout the development process to ensure visitors could access and navigate the website comfortably regardless of their device.",
+        title: "Balancing presentation with usability",
+        text: "A visually strong website still needs to communicate information clearly. I balanced the editorial design with accessible service information, intuitive navigation and a clear enquiry pathway, helping visitors move from discovering the brand to considering its services.",
       },
       {
-        title: "Balancing Presentation with Functionality",
-        text: "The website needed to serve both a presentation and business purpose.\n\nWhile the creative identity was important, I also ensured that service information and enquiry pathways remained part of the overall experience.",
+        title: "Responsive development",
+        text: "The website was developed to maintain its visual direction and usability across different screen sizes. This was important for a creative portfolio where the quality of presentation needs to remain consistent regardless of the device being used.",
       },
     ],
     results: {
       heading: "Project Outcome",
       paragraphs: [
-        "The project delivered a dedicated website for Rophen Visuals, providing the brand with a central platform to present its identity, showcase its creative work, communicate its services, and connect with prospective clients.",
-        "It brought together visual direction, responsive frontend development, interactive experiences, and business-focused functionality in one cohesive digital product.",
-        "The completed website gives the brand a more structured digital presence that can support its visibility and client acquisition efforts.",
+        "The completed website gives Rophen Visuals a dedicated digital presence that brings its creative portfolio, service information and client enquiry experience together.",
+        "Beyond providing a place to display creative work, it gives the business a more cohesive way to present its identity, communicate its services and reach individuals and organisations considering its photography and videography offerings.",
+        "The result is a functional digital platform that combines visual storytelling, brand presentation and practical business communication.",
       ],
       outcomes: [],
     },
     takeaways: {
-      heading: "What I Learned",
+      heading: "My Contribution",
       paragraphs: [
-        "Working on Rophen Visuals reinforced the importance of understanding the business and creative identity behind a website before making design and development decisions.",
-        "It demonstrated that building for a creative business requires more than implementing attractive layouts. The experience needs to support how the brand communicates its work, presents its services, and connects with its intended audience.",
-        "The project also strengthened my ability to combine frontend engineering with visual direction, responsive design, and animation to deliver a solution that serves both the brand’s identity and its business objectives.",
+        "I handled the website's design and frontend development, translating the brand's creative direction into a complete digital experience.",
+        "My contribution covered visual direction, interface structure, responsive implementation, reusable frontend components and animation.",
+        "The project allowed me to combine frontend engineering with visual design judgement, particularly in building an experience where presentation is just as important as usability.",
       ],
     },
   },
