@@ -2,6 +2,9 @@
 //
 // HOW TO EDIT
 // - The key and `slug` must match (the key is what the URL uses).
+// - `status` and `community` are optional. With none, that detail is hidden.
+// - `liveLabel` is optional. The link is named "Live site" unless you set it,
+//   for example "Deployment" for a site you have not checked as a public demo.
 // - `liveUrl` is optional. With no liveUrl, the live site link and the Visit
 //   button are hidden.
 // - `image` is optional. Put the screenshot in the `public` folder and use its
@@ -26,8 +29,10 @@ export type CaseStudy = {
   category: string;
   year?: string;
   role: string;
-  status: string;
+  status?: string;
+  community?: string;
   liveUrl?: string;
+  liveLabel?: string;
   image?: string;
   textOnly?: boolean;
   numbered?: boolean;
@@ -438,6 +443,143 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "I handled the design and development of the application, translating school processes into functional features and connected workflows.",
         "My contribution covered interface development, application structure, Firebase integration, authentication and role-based access.",
         "The project strengthened my experience building data-driven applications that involve multiple user types, connected workflows and structured backend services.",
+      ],
+    },
+  },
+  "reformers-community-app": {
+    slug: "reformers-community-app",
+    name: "Reformers Community App",
+    tagline:
+      "A web application developed to support the administrative and day-to-day activities of a growing community, bringing member management, attendance, meetings, announcements and assignments into one platform.",
+    seoDescription:
+      "A case study of the Reformers Community App, a community management application built with React, TypeScript, Firebase and Tailwind CSS to bring member management, attendance, meetings, announcements and assignments into one platform for The Reformers Nation.",
+    type: "Community platform",
+    category: "Community Management Application",
+    role: "Designer & Developer",
+    community: "The Reformers Nation",
+    liveUrl: "https://reformers-community-app.web.app/",
+    liveLabel: "Deployment",
+    textOnly: true,
+    numbered: true,
+    headings: {
+      technical: "Technical Implementation",
+      stack: "Technology and Purpose",
+      techIntro:
+        "The application was built with React and TypeScript, using Firebase for backend services and Tailwind CSS for the interface.",
+      features: "Core Functionality",
+      decisions: "Engineering Decisions",
+      closingTitle: "More of my work",
+      closing:
+        "See what else I’ve built, or get in touch about your own project.",
+    },
+    challenge: {
+      heading: "The Problem",
+      paragraphs: [
+        "Managing an active community involves more than keeping a list of members. Administrators also need to coordinate meetings, communicate updates, monitor attendance and manage activities that keep members engaged.",
+        "When these responsibilities are handled across separate channels and manual processes, keeping information organised and ensuring members have access to relevant updates becomes more difficult.",
+        "The Reformers Nation needed a centralised platform that could support its administrative activities while giving members access to relevant community information and resources.",
+      ],
+    },
+    approach: {
+      heading: "The Solution",
+      paragraphs: [
+        "I developed the Reformers Community App as a central platform for managing community operations and member interactions.",
+        "The application provides separate administrative and member-facing experiences, allowing administrators to manage community activities while members access relevant information through their own area of the application.",
+        "Rather than treating each activity as an isolated feature, the application brings important community workflows together in one system.",
+      ],
+    },
+    features: [
+      {
+        title: "Member Management",
+        text: "Provides administrative tools for managing community membership and member information.",
+      },
+      {
+        title: "Member Approval",
+        text: "Supports a membership approval process through an approval link.",
+      },
+      {
+        title: "Attendance Management",
+        text: "Allows attendance to be recorded and monitored.",
+      },
+      {
+        title: "Meeting Management",
+        text: "Supports the organisation and management of community meetings.",
+      },
+      {
+        title: "Announcements",
+        text: "Provides a central place for sharing community updates.",
+      },
+      {
+        title: "Assignments",
+        text: "Supports the distribution and management of community assignments.",
+      },
+      {
+        title: "Data Export",
+        text: "Provides administrative export functionality for community records.",
+      },
+      {
+        title: "Member-only Access",
+        text: "Keeps relevant community information and resources within the member-facing area.",
+      },
+    ],
+    tech: {
+      integrations: [
+        {
+          name: "React",
+          purpose: "Component-based interface development",
+        },
+        {
+          name: "TypeScript",
+          purpose: "Type safety and maintainable code",
+        },
+        {
+          name: "Firebase Authentication",
+          purpose: "User authentication",
+        },
+        {
+          name: "Cloud Firestore",
+          purpose: "Application data storage and management",
+        },
+        { name: "Firebase Storage", purpose: "File storage" },
+        {
+          name: "Tailwind CSS",
+          purpose: "Styling and responsive layouts",
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Separate administrative and member experiences",
+        text: "The application was structured around two primary experiences: community administration and member access. This distinction helps keep administrative responsibilities separate from the information and functionality members need.",
+      },
+      {
+        title: "Managing connected community workflows",
+        text: "Membership, attendance, meetings, announcements and assignments are related parts of community operations. Bringing them into one application provides a more organised way to manage these activities and access their associated information.",
+      },
+      {
+        title: "Controlled access to community information",
+        text: "Member-only access helps keep relevant community resources within the appropriate user experience, while administrative functionality supports the management of community records and activities.",
+      },
+      {
+        title: "Centralised data management",
+        text: "Firebase provides the backend foundation for handling application data and supporting the different workflows within the platform. This allows the application to manage related community information without relying on disconnected data sources.",
+      },
+    ],
+    results: {
+      heading: "Project Outcome",
+      paragraphs: [
+        "The application provides The Reformers Nation with a central digital platform for managing community activities and member interactions.",
+        "It brings membership administration, attendance, meetings, announcements and assignments into one application, reducing the need to manage these activities as completely separate processes.",
+        "The result is a purpose-built community management platform that combines administrative functionality with member-facing access.",
+      ],
+      outcomes: [],
+    },
+    takeaways: {
+      heading: "My Contribution",
+      paragraphs: [
+        "I handled the design and development of the application, translating the community's operational needs into functional features and connected workflows.",
+        "My work covered interface development, application structure, Firebase integration, authentication, member access and the implementation of administrative and member-facing functionality.",
+        "The project gave me practical experience building an application around real organisational workflows, where different users need access to different information and functionality.",
       ],
     },
   },

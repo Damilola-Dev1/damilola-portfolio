@@ -272,15 +272,28 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       span: "col-span-2 md:col-span-1",
     },
     ...(study.year ? [{ label: "Year", value: study.year }] : []),
-    {
-      label: "Status",
-      value: study.status,
-      span: study.year ? undefined : "col-span-2 md:col-span-1",
-    },
+    ...(study.status
+      ? [
+          {
+            label: "Status",
+            value: study.status,
+            span: study.year ? undefined : "col-span-2 md:col-span-1",
+          },
+        ]
+      : []),
+    ...(study.community
+      ? [
+          {
+            label: "Community",
+            value: study.community,
+            span: "col-span-2 md:col-span-1",
+          },
+        ]
+      : []),
     ...(liveUrl
       ? [
           {
-            label: "Live site",
+            label: study.liveLabel ?? "Live site",
             span: study.year ? "col-span-2 md:col-span-1" : "col-span-2",
             value: (
               <a
@@ -678,7 +691,9 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
                 rel="noreferrer"
                 className={`${pillLink} bg-vermilion text-ink`}
               >
-                Visit {study.name}
+                {study.liveLabel
+                  ? `View ${study.liveLabel.toLowerCase()}`
+                  : `Visit ${study.name}`}
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}

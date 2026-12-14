@@ -59,17 +59,19 @@ const PROJECTS: Project[] = [
     caseStudy: "cedar-school-admin",
   },
   {
+    name: "Reformers Community App",
+    category: "Community Management Application",
+    text: "A community management platform built to centralise membership administration, attendance, meetings, announcements and assignments.",
+    tools: ["React", "TypeScript", "Firebase", "Tailwind CSS"],
+    url: "https://reformers-community-app.web.app/login",
+    image: "/reformers.jpg",
+    caseStudy: "reformers-community-app",
+  },
+  {
     name: "Pwesh Beauty Hub",
     text: "A landing page for a beauty training business.",
     url: "https://pwesh-beauty-hub.netlify.app/",
     image: "/pwesh.jpg",
-  },
-  {
-    name: "The Reformers Nation Community App",
-    text: "A community app for registering and managing members, with announcements and admin dashboards.",
-    tools: ["React", "TypeScript", "Firebase"],
-    url: "https://reformers-community-app.web.app/login",
-    image: "/reformers.jpg",
   },
   {
     name: "Oluwakorede's Portfolio",
