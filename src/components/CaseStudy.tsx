@@ -221,8 +221,28 @@ function Rows({
 
 function CaseStudyPage({ study }: { study: CaseStudyData }) {
   const pageRef = useRef<HTMLElement>(null);
-  const label = (number: string, word: string) =>
-    study.numbered ? number : word;
+
+  // Sections that are shown, in order. Numbers count only these, so a page
+  // with no overview starts at 01.
+  const shown = [
+    ["overview", Boolean(study.overview)],
+    ["challenge", true],
+    ["approach", true],
+    ["features", Boolean(study.features && study.features.length > 0)],
+    ["technical", true],
+    ["decisions", Boolean(study.decisions && study.decisions.length > 0)],
+    ["outcome", true],
+    [
+      "takeaways",
+      Boolean(study.takeaways && study.takeaways.paragraphs.length > 0),
+    ],
+  ]
+    .filter(([, show]) => show)
+    .map(([key]) => key as string);
+  const label = (key: string, word: string) =>
+    study.numbered ? String(shown.indexOf(key) + 1).padStart(2, "0") : word;
+  const overview = study.overview;
+  const considerations = study.challenge.considerations ?? [];
 
   usePageMeta(
     `${study.name} case study | Damilola Samuel.A`,
@@ -250,11 +270,15 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       value: study.type,
       span: "col-span-2 md:col-span-1",
     },
-    { label: "Year", value: study.year },
-    { label: "Status", value: study.status },
+    ...(study.year ? [{ label: "Year", value: study.year }] : []),
+    {
+      label: "Status",
+      value: study.status,
+      span: study.year ? undefined : "col-span-2 md:col-span-1",
+    },
     {
       label: "Live site",
-      span: "col-span-2 md:col-span-1",
+      span: study.year ? "col-span-2 md:col-span-1" : "col-span-2",
       value: (
         <a
           href={study.liveUrl}
@@ -344,50 +368,52 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       )}
 
       {/* OVERVIEW */}
-      <Chapter
-        id="overview"
-        tone={study.textOnly ? "sand" : "paper"}
-        label={label("01", "Overview")}
-        heading={study.overview.heading}
-      >
-        {(t) => (
-          <Prose
-            lead
-            paragraphs={study.overview.paragraphs}
-            strong={t.strong}
-          />
-        )}
-      </Chapter>
+      {overview && (
+        <Chapter
+          id="overview"
+          tone={study.textOnly ? "sand" : "paper"}
+          label={label("overview", "Overview")}
+          heading={overview.heading}
+        >
+          {(t) => (
+            <Prose lead paragraphs={overview.paragraphs} strong={t.strong} />
+          )}
+        </Chapter>
+      )}
 
       {/* CHALLENGE */}
       <Chapter
         id="challenge"
         tone="ink"
-        label={label("02", "The challenge")}
+        label={label("challenge", "The challenge")}
         heading={study.challenge.heading}
       >
         {(t) => (
           <>
             <Prose paragraphs={study.challenge.paragraphs} strong={t.strong} />
-            <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
-              {study.headings?.considerations ?? "What it had to do"}
-            </h3>
-            <ul className={`mt-5 border-b ${t.rule}`}>
-              {study.challenge.considerations.map((c) => (
-                <li
-                  key={typeof c === "string" ? c : c.title}
-                  className={`border-t py-5 text-lg text-paper md:text-xl ${t.rule}`}
-                >
-                  {typeof c === "string" ? (
-                    c
-                  ) : (
-                    <>
-                      <strong>{c.title}:</strong> {c.text}
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
+            {considerations.length > 0 && (
+              <>
+                <h3 className="mt-14 font-display text-xl font-extrabold tracking-tight text-paper md:text-2xl">
+                  {study.headings?.considerations ?? "What it had to do"}
+                </h3>
+                <ul className={`mt-5 border-b ${t.rule}`}>
+                  {considerations.map((c) => (
+                    <li
+                      key={typeof c === "string" ? c : c.title}
+                      className={`border-t py-5 text-lg text-paper md:text-xl ${t.rule}`}
+                    >
+                      {typeof c === "string" ? (
+                        c
+                      ) : (
+                        <>
+                          <strong>{c.title}:</strong> {c.text}
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </>
         )}
       </Chapter>
@@ -396,7 +422,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       <Chapter
         id="approach"
         tone="sand"
-        label={label("03", "My approach")}
+        label={label("approach", "My approach")}
         heading={study.approach.heading}
       >
         {(t) => (
@@ -440,7 +466,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
         <Chapter
           id="features"
           tone="paper"
-          label={label("04", "Features")}
+          label={label("features", "Features")}
           heading={study.headings?.features ?? "What it does."}
         >
           {(t) => <Rows items={study.features ?? []} rule={t.rule} />}
@@ -451,7 +477,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       <Chapter
         id="technical"
         tone="forest"
-        label={label("05", "Technical")}
+        label={label("technical", "Technical")}
         heading={study.headings?.technical ?? "How it’s built."}
       >
         {(t) => (
@@ -527,7 +553,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
         <Chapter
           id="decisions"
           tone="paper"
-          label={label("06", "Decisions")}
+          label={label("decisions", "Decisions")}
           heading={
             study.headings?.decisions ?? "Choices that shaped the project."
           }
@@ -560,7 +586,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       <Chapter
         id="outcome"
         tone="ink"
-        label={label("07", "Outcome")}
+        label={label("outcome", "Outcome")}
         heading={study.results.heading}
       >
         {(t) => (
@@ -617,7 +643,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
         <Chapter
           id="takeaways"
           tone="paper"
-          label={label("08", "Key takeaways")}
+          label={label("takeaways", "Key takeaways")}
           heading={study.takeaways.heading}
         >
           {(t) => (
