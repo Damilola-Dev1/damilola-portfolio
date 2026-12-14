@@ -143,11 +143,11 @@ function BrowserDots() {
 
 // The project shown in a small browser window. Clicking it opens the live
 // site. With no screenshot, a simple page outline is drawn instead.
-function BrowserFrame({ study }: { study: CaseStudyData }) {
-  const host = new URL(study.liveUrl).host;
+function BrowserFrame({ study, url }: { study: CaseStudyData; url: string }) {
+  const host = new URL(url).host;
   return (
     <a
-      href={study.liveUrl}
+      href={url}
       target="_blank"
       rel="noreferrer"
       className="group/shot mx-auto block max-w-5xl overflow-hidden rounded-lg bg-paper ring-1 ring-paper/15 shadow-[0_12px_24px_-12px_rgba(0,0,0,0.6)]"
@@ -242,6 +242,7 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
   const label = (key: string, word: string) =>
     study.numbered ? String(shown.indexOf(key) + 1).padStart(2, "0") : word;
   const overview = study.overview;
+  const liveUrl = study.liveUrl;
   const considerations = study.challenge.considerations ?? [];
 
   usePageMeta(
@@ -276,21 +277,25 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       value: study.status,
       span: study.year ? undefined : "col-span-2 md:col-span-1",
     },
-    {
-      label: "Live site",
-      span: study.year ? "col-span-2 md:col-span-1" : "col-span-2",
-      value: (
-        <a
-          href={study.liveUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline decoration-vermilion decoration-2 underline-offset-4 transition-colors hover:text-vermilion"
-        >
-          {new URL(study.liveUrl).host}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      ),
-    },
+    ...(liveUrl
+      ? [
+          {
+            label: "Live site",
+            span: study.year ? "col-span-2 md:col-span-1" : "col-span-2",
+            value: (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-vermilion decoration-2 underline-offset-4 transition-colors hover:text-vermilion"
+              >
+                {new URL(liveUrl).host}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ),
+          },
+        ]
+      : []),
     {
       label: study.headings?.categoryLabel ?? "Category",
       value: study.category,
@@ -358,12 +363,12 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
       </section>
 
       {/* THE PROJECT */}
-      {!study.textOnly && (
+      {!study.textOnly && liveUrl && (
         <section
           aria-label={`${study.name} preview`}
           className="bg-forest px-6 py-14 md:px-10 md:py-24"
         >
-          <BrowserFrame study={study} />
+          <BrowserFrame study={study} url={liveUrl} />
         </section>
       )}
 
@@ -666,15 +671,17 @@ function CaseStudyPage({ study }: { study: CaseStudyData }) {
               "Take a look, then see what else I’ve built."}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={study.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className={`${pillLink} bg-vermilion text-ink`}
-            >
-              Visit {study.name}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`${pillLink} bg-vermilion text-ink`}
+              >
+                Visit {study.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
             <Link
               to="/#contact"
               className={`${pillLink} border border-paper/40 text-paper transition-colors hover:bg-paper/10`}

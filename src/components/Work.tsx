@@ -51,11 +51,12 @@ const PROJECTS: Project[] = [
     caseStudy: "rophen-visuals",
   },
   {
-    name: "Cedars School Admin",
-    text: "A school management app with separate dashboards for admins, teachers, bursars, parents and students.",
+    name: "Cedar School Admin",
+    text: "A school management app with separate dashboards for admins, teachers, staff, parents and students.",
     tools: ["React", "TypeScript", "Firebase", "Tailwind CSS"],
     url: "https://cedars-school-admin.vercel.app/",
     image: "/cedars.jpg",
+    caseStudy: "cedar-school-admin",
   },
   {
     name: "Pwesh Beauty Hub",

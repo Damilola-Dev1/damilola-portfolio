@@ -2,6 +2,8 @@
 //
 // HOW TO EDIT
 // - The key and `slug` must match (the key is what the URL uses).
+// - `liveUrl` is optional. With no liveUrl, the live site link and the Visit
+//   button are hidden.
 // - `image` is optional. Put the screenshot in the `public` folder and use its
 //   file name, for example "/weblaunch.jpg". With no image, a simple empty
 //   browser window is drawn instead.
@@ -25,7 +27,7 @@ export type CaseStudy = {
   year?: string;
   role: string;
   status: string;
-  liveUrl: string;
+  liveUrl?: string;
   image?: string;
   textOnly?: boolean;
   numbered?: boolean;
@@ -311,6 +313,131 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "I handled the website's design and frontend development, translating the brand's creative direction into a complete digital experience.",
         "My contribution covered visual direction, interface structure, responsive implementation, reusable frontend components and animation.",
         "The project allowed me to combine frontend engineering with visual design judgement, particularly in building an experience where presentation is just as important as usability.",
+      ],
+    },
+  },
+  "cedar-school-admin": {
+    slug: "cedar-school-admin",
+    name: "Cedar School Admin",
+    tagline:
+      "A school management application built to centralise administrative and academic activities for a private school.",
+    seoDescription:
+      "A case study of Cedar School Admin, a completed client project: a school management application built with React, TypeScript, Firebase and Tailwind CSS, with role-based access for administrators, staff, teachers, parents and students.",
+    type: "Client project",
+    category: "School Management Application",
+    role: "Designer & Developer",
+    status: "Completed and handed over",
+    liveUrl: "https://cedars-school-admin.vercel.app/",
+    textOnly: true,
+    numbered: true,
+    headings: {
+      technical: "Technical Implementation",
+      stack: "Technology and Purpose",
+      techIntro:
+        "The application was built with React and TypeScript, using Firebase for backend services and Tailwind CSS for the interface.",
+      features: "Core Functionality",
+      decisions: "Engineering Decisions",
+    },
+    challenge: {
+      heading: "The Problem",
+      paragraphs: [
+        "Managing a school involves several connected responsibilities, including student records, fee tracking, attendance, assignments and academic results.",
+        "When these activities are handled across separate processes, keeping information organised and accessible becomes more difficult.",
+        "The school needed a centralised system that could support these workflows while providing different levels of access for administrators, staff, teachers, parents and students.",
+      ],
+    },
+    approach: {
+      heading: "The Solution",
+      paragraphs: [
+        "I designed and developed a school management application that brings essential administrative and academic workflows into one platform.",
+        "The application provides a central dashboard for school management and supports five user roles: administrators, staff, teachers, parents and students.",
+        "Each role has access to relevant application features, allowing different users to interact with the system according to their responsibilities.",
+      ],
+    },
+    features: [
+      {
+        title: "Student Management",
+        text: "Organises student records and related information.",
+      },
+      {
+        title: "Fee Management",
+        text: "Supports fee records and payment tracking.",
+      },
+      {
+        title: "Attendance Management",
+        text: "Records attendance and helps identify absent students.",
+      },
+      {
+        title: "Assignment Management",
+        text: "Supports the management of academic assignments.",
+      },
+      {
+        title: "Academic Results",
+        text: "Provides functionality for managing student results and report cards.",
+      },
+      {
+        title: "Multi-role Access",
+        text: "Supports administrators, staff, teachers, parents and students through role-based access.",
+      },
+    ],
+    tech: {
+      integrations: [
+        {
+          name: "React",
+          purpose: "Component-based interface development",
+        },
+        {
+          name: "TypeScript",
+          purpose: "Type safety and maintainable code",
+        },
+        {
+          name: "Firebase Authentication",
+          purpose: "User authentication",
+        },
+        {
+          name: "Cloud Firestore",
+          purpose: "Application data storage and management",
+        },
+        { name: "Firebase Storage", purpose: "File storage" },
+        {
+          name: "Tailwind CSS",
+          purpose: "Styling and responsive layouts",
+        },
+      ],
+    },
+    decisions: [
+      {
+        title: "Role-based access control",
+        text: "The application supports five distinct user roles: administrators, staff, teachers, parents and students. Access is organised around user responsibilities, helping ensure that different users interact with the relevant parts of the system.",
+      },
+      {
+        title: "Centralised data management",
+        text: "Firebase provides the backend foundation for managing student, academic and administrative information within one application, rather than treating each workflow as an isolated feature.",
+      },
+      {
+        title: "Workflow-focused interface",
+        text: "The interface is organised around practical school activities, bringing key administrative and academic functions into a shared environment.",
+      },
+      {
+        title: "Structured application development",
+        text: "Using React and TypeScript allowed me to organise the application into reusable components while maintaining clearer data structures and more predictable application code.",
+      },
+    ],
+    results: {
+      heading: "Project Outcome",
+      paragraphs: [
+        "The completed application was handed over to the client as a central platform for managing important school administration and academic workflows.",
+        "It brings student records, fee tracking, attendance, assignments and academic results into one application, with authentication and role-based access supporting the needs of different users.",
+        "The result is a functional school management platform designed around the everyday administrative and academic needs of the institution.",
+      ],
+      outcomes: [],
+    },
+    takeaways: {
+      heading: "My Contribution",
+      paragraphs: [
+        "I handled the design and development of the application, translating school processes into functional features and connected workflows.",
+        "My contribution covered interface development, application structure, Firebase integration, authentication and role-based access.",
+        "The project strengthened my experience building data-driven applications that involve multiple user types, connected workflows and structured backend services.",
       ],
     },
   },
