@@ -583,4 +583,108 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       ],
     },
   },
+  "pwesh-beauty-hub": {
+    slug: "pwesh-beauty-hub",
+    name: "Pwesh Beauty Hub",
+    tagline:
+      "A responsive website for a beauty studio and training centre, bringing its services, training offerings and WhatsApp enquiries together in one organised online presence.",
+    seoDescription:
+      "A case study of Pwesh Beauty Hub, a client website I designed and developed for a Lagos beauty studio and training centre, built with React, TypeScript, Tailwind CSS, Vite and React Router to present services, training and WhatsApp enquiries.",
+    type: "Client project",
+    category: "Beauty & Training Studio Website",
+    role: "Designer & Frontend Developer",
+    status: "Completed",
+    liveUrl: "https://pwesh-beauty-hub.netlify.app/",
+    textOnly: true,
+    numbered: true,
+    headings: {
+      technical: "Technical Implementation",
+      techIntro:
+        "The website was built with React, TypeScript, Tailwind CSS, Vite and React Router.",
+      features: "Core Functionality",
+      decisions: "Design & Technical Decisions",
+    },
+    overview: {
+      heading: "Project Overview",
+      paragraphs: [
+        "Pwesh Beauty Hub is a beauty studio and training centre based in Ojodu Berger, Lagos. The business offers a range of beauty services, alongside professional training for individuals interested in developing skills in the beauty industry.",
+        "I designed and developed a website to give the business a dedicated online presence where potential customers can explore its services, understand its offerings, and make enquiries.",
+        "The project focused on presenting the brand professionally while making the experience straightforward, particularly for visitors accessing the website on mobile devices.",
+      ],
+    },
+    challenge: {
+      heading: "The Challenge",
+      paragraphs: [
+        "A beauty business needs more than an online list of services. Potential customers need to understand what is offered, find the information relevant to them, and know how to take the next step.",
+        "For Pwesh Beauty Hub, the website needed to bring its different offerings together in one organised experience. It also had to serve two audiences: customers looking for beauty treatments and individuals interested in professional training.",
+        "The challenge was to communicate these offerings clearly without making the website difficult to navigate or overwhelming to use on smaller screens.",
+      ],
+    },
+    approach: {
+      heading: "The Solution",
+      paragraphs: [
+        "I developed a responsive business website that brings the studio's services and training offerings together under one digital presence.",
+        "The experience was structured to help visitors explore the business, discover available treatments, learn about its training opportunities, and contact the business through WhatsApp.",
+        "Rather than treating the website as a simple online brochure, I approached it as a practical customer-facing platform: one that supports brand presentation, service discovery, and customer enquiries.",
+      ],
+    },
+    features: [
+      {
+        title: "Service Presentation",
+        text: "Organised presentation of beauty services, including lashes, brows, nails, tattoo services, piercing, teeth whitening, and braces.",
+      },
+      {
+        title: "Training Information",
+        text: "Dedicated presentation of the studio's beauty training offerings.",
+      },
+      {
+        title: "WhatsApp Enquiries",
+        text: "Direct contact pathway for visitors who want to ask questions or make enquiries.",
+      },
+      {
+        title: "Responsive Layout",
+        text: "Adapted layouts and navigation for desktop, tablet, and mobile screens.",
+      },
+      {
+        title: "Brand Presentation",
+        text: "Consistent visual styling to communicate the business's identity and create a cohesive browsing experience.",
+      },
+    ],
+    tech: {
+      core: ["React", "TypeScript", "Tailwind CSS", "Vite", "React Router"],
+    },
+    decisions: [
+      {
+        title: "Mobile-first usability",
+        text: "The mobile experience was a major consideration in the design and development process. Since the website serves customers who may discover the business through social media, important information and enquiry pathways needed to remain accessible on smaller screens.",
+      },
+      {
+        title: "Clear service organisation",
+        text: "The business offers several treatments and training opportunities. I organised the content to make these offerings easier to discover and understand, rather than presenting everything as one undifferentiated list.",
+      },
+      {
+        title: "Direct enquiry pathway",
+        text: "WhatsApp was integrated as a practical contact option, allowing interested visitors to move from exploring the website to contacting the business without navigating a complicated enquiry process.",
+      },
+      {
+        title: "Performance and implementation",
+        text: "The website was built with React, TypeScript, Tailwind CSS, and Vite. I also paid attention to responsive implementation and production performance. The completed website recorded a Lighthouse score of 91 for Performance, with 100 for Accessibility, Best Practices, and SEO in the tested audit.",
+      },
+    ],
+    results: {
+      heading: "Project Outcome",
+      paragraphs: [
+        "Pwesh Beauty Hub now has a dedicated website that brings its beauty services, training offerings, brand presentation, and customer enquiry pathway together.",
+        "The business can direct prospective customers to one central destination where they can learn about its offerings and decide how to get in touch. The website also provides a more structured way to present the business beyond individual social media posts.",
+      ],
+      outcomes: [],
+    },
+    takeaways: {
+      heading: "My Contribution",
+      paragraphs: [
+        "I handled the website's design and frontend development.",
+        "My contribution covered planning the website structure and content presentation, designing and implementing the responsive interface, building reusable components and page layouts, organising the service and training information, integrating WhatsApp for customer enquiries, and testing the experience and preparing the website for deployment.",
+      ],
+    },
+  },
 };

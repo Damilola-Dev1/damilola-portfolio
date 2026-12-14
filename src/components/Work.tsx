@@ -69,9 +69,11 @@ const PROJECTS: Project[] = [
   },
   {
     name: "Pwesh Beauty Hub",
-    text: "A landing page for a beauty training business.",
+    text: "A website for a beauty studio and training centre, bringing its services, training and WhatsApp enquiries together.",
+    tools: ["React", "TypeScript", "Tailwind CSS", "Vite", "React Router"],
     url: "https://pwesh-beauty-hub.netlify.app/",
     image: "/pwesh.jpg",
+    caseStudy: "pwesh-beauty-hub",
   },
   {
     name: "Oluwakorede's Portfolio",
