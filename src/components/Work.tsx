@@ -9,12 +9,16 @@
 // - `linkLabel` is optional. The button says "Visit site" unless you set it,
 //   for example "View code" for a GitHub link.
 // - `tools` is optional. With no tools, the "Built with" line is hidden.
+// - `caseStudy` is optional. Set it to a case study slug (for example
+//   "weblaunch", from src/data/caseStudies.ts) and the card gets a "Read case
+//   study" button, and the screenshot opens that page.
 // - `image` is optional. The screenshot sits in the public folder, so the
 //   path is just the file name, for example "/pwesh.jpg". It is shown at its
 //   full width inside a small browser window. With no image, a simple empty
 //   browser window is drawn instead.
 
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 
 type Project = {
   name: string;
@@ -23,9 +27,17 @@ type Project = {
   url?: string;
   linkLabel?: string;
   image?: string;
+  caseStudy?: string;
 };
 
 const PROJECTS: Project[] = [
+  {
+    name: "WebLaunch",
+    text: "A landing page that turns interest in my website service into client enquiries.",
+    tools: ["Next.js", "TypeScript", "Tailwind CSS"],
+    url: "https://damilola-landing.vercel.app/",
+    caseStudy: "weblaunch",
+  },
   {
     name: "Rophen Visuals",
     text: "A creative portfolio website for a photography and video production brand.",
@@ -130,20 +142,37 @@ export default function Work() {
                         Built with {list.format(p.tools)}.
                       </p>
                     )}
-                    {p.url && (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-2 rounded-full md:mt-4 bg-paper px-5 py-2.5 text-sm font-semibold text-forest transition-transform hover:-translate-y-0.5"
-                      >
-                        {p.linkLabel ?? "Visit site"}
-                        <span aria-hidden="true" className="text-vermilion">
-                          ↗
-                        </span>
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </a>
-                    )}
+                    <div className="mt-3 flex flex-wrap gap-2 md:mt-4">
+                      {p.caseStudy && (
+                        <Link
+                          to={`/work/${p.caseStudy}`}
+                          className="inline-flex items-center gap-2 rounded-full bg-paper px-4 py-2.5 text-sm font-semibold text-forest transition-transform hover:-translate-y-0.5 md:px-5"
+                        >
+                          Read case study
+                          <span aria-hidden="true" className="text-vermilion">
+                            →
+                          </span>
+                        </Link>
+                      )}
+                      {p.url && (
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={
+                            p.caseStudy
+                              ? "inline-flex items-center gap-2 rounded-full border border-paper/40 px-4 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-paper/10 md:px-5"
+                              : "inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-forest transition-transform hover:-translate-y-0.5"
+                          }
+                        >
+                          {p.linkLabel ?? "Visit site"}
+                          <span aria-hidden="true" className="text-vermilion">
+                            ↗
+                          </span>
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -183,15 +212,24 @@ export default function Work() {
                       {/* tapping the screenshot opens the site too. The
                           "Visit site" button is the main link, so this one
                           is hidden from keyboards and screen readers. */}
-                      {p.url && (
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noreferrer"
+                      {p.caseStudy ? (
+                        <Link
+                          to={`/work/${p.caseStudy}`}
                           tabIndex={-1}
                           aria-hidden="true"
                           className="absolute inset-0"
                         />
+                      ) : (
+                        p.url && (
+                          <a
+                            href={p.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            tabIndex={-1}
+                            aria-hidden="true"
+                            className="absolute inset-0"
+                          />
+                        )
                       )}
                     </div>
                   </div>

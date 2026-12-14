@@ -103,7 +103,7 @@ export default function About() {
 
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink/85">
               <p className="reveal">
-                I’m Damilola Samuel, a frontend developer based in Lagos,
+                I’m Damilola Samuel.A, a frontend developer based in Lagos,
                 Nigeria. I build responsive websites and practical web
                 applications using React, JavaScript and TypeScript.
               </p>

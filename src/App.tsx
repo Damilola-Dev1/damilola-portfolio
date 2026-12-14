@@ -9,7 +9,7 @@ import Reviews from "./components/Reviews";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import MoreAbout from "./components/MoreAbout";
-
+import CaseStudy from "./components/CaseStudy";
 // Scrolls to the top when the page changes, and to the section when the link
 // has a #name (for example /#contact from the More about me page).
 function ScrollManager() {
@@ -52,6 +52,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/more-about" element={<MoreAbout />} />
+        <Route path="/work/:slug" element={<CaseStudy />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
