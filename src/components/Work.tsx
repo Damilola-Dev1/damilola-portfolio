@@ -33,11 +33,12 @@ type Project = {
 };
 
 const PROJECTS: Project[] = [
-  {
+    {
     name: "WebLaunch",
     text: "A landing page that turns interest in my website service into client enquiries.",
     tools: ["Next.js", "TypeScript", "Tailwind CSS"],
     url: "https://damilola-landing.vercel.app/",
+    image: "/weblaunch.png",
     caseStudy: "weblaunch",
   },
   {
